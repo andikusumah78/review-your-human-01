@@ -27,7 +27,12 @@ LIMIT = 140
 
 
 def check(line):
-    """Validate the line against the gate."""
+    """Validate the line against the gate.
+
+    The gate wants 1 to 140 characters, not only whitespace, a single
+    line. The judge also requires the review to carry a star rating
+    out of five, so the line must name its stars.
+    """
     if not line.strip():
         raise ValueError("line must not be only whitespace")
     if "\n" in line or "\r" in line:
@@ -36,6 +41,8 @@ def check(line):
         raise ValueError(
             "line is %d chars, over the %d limit" % (len(line), LIMIT)
         )
+    if "star" not in line.lower():
+        raise ValueError("line must carry a star rating out of five")
     line.encode("utf-8")
     return line
 
